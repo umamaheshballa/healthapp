@@ -1,0 +1,135 @@
+HYSEA Talent Transformation Initiative Capstone Project Use Case Submission
+Introduction:
+A Capstone Project is a culminating academic assignment designed to help faculty members
+apply the knowledge and skills they've acquired throughout Project Drona.
+: Purpose: Demonstrate mastery of concepts by solving a real world problem Format: Often group-based, involving research, prototyping, or proof-of-concept
+solutions
+• Usage: Widely used i n universities, executive education, MOOCs (Coursera, edX),
+and professional programs in fields like Computer Science, Business, Al/ML, and
+Healthcare
+• Outcomes: Practical learning for faculty + useful problem approaches/solutions for
+companies.
+Company Information
+Company Name: Infosys Limited
+Industry Sector: Services, Utilities and Energies
+1. Use Case Title
+Al Integrative Multilingual Telehealth Orchestrator
+A Hybrid Clinical Decision Support & Care Navigation System Across Allopathic, Ayurvedic,
+Homeopathic, and Home-Remedial Practices
+Business Context / Problem Statement
+Context: India's healthcare seekers increasingly use multiple systems o f medicine
+(modern allopathy, Ayurveda, Homeopathy, naturopathy / home remedies). Online
+consultation platforms struggle to unify triage, evidence provenance, multilingual
+interaction, and integrative treatment guidance without confusion o r unsafe mixing of
+therapies. Patients often receive fragmented advice, duplicate medications, o r
+contraindicated herbal-drug combinations.
+Goal: Build a n Agentic A l Orchestrator that routes each patient from a n initial
+multilingual intake to appropriate general practitioner triage, then to one o r more
+system-specific specialists while enforcing safety, evidence hierarchy, and cultural
+preferences. Provide transparent explanations, cross-system interaction warnings, and
+structured care plans i n multiple Indian languages (e.g., English, Hindi, Tamil, Telugu,
+Bengali, Marathi).
+1
+HYSEA Talent Transformation Initiative Capstone Project Use Case Submission
+Value: Reduces clinical risk, improves patient comprehension, and optimizes specialist
+utilization while honouring patient choice and regulatory compliance (AYUSH+
+evidence-based guidelines).
+2 . Objectives of the Project
+(What should the Capstone team try t o achieve?)
+Design and deliver a production-ready prototype o f a Multilingual Integrative
+Telehealth Orchestrator using open-source frameworks (LangGraph / LangChain,
+LiteLLM, FastAPI, Pydantic, Streamlit, scikit-learn / rule engines) that:
+• Captures patient symptoms, history, preferences, and language in a structured
+intake form with LLM-assisted normalization (ICD/SNOMED + Ayurvedic dosha
+tags).
+• Performs risk-stratified triage (urgent vs routine vs self-care) with justification.
+• Determines optimal care path: single-system specialist, multi-system
+consultation sequence, o r immediate escalation (emergency directive).
+• Generates integrative care recommendations (modern + optional
+complementary) while flagging contraindications (e.g., hepatotoxic herb +
+existing medication).
+• Supports robust multilingual translation (prompt + response + glossary)
+preserving clinical fidelity.
+• Maintains provenance: each recommendation cites source guidelines / literature
+/ traditional texts with reliability tier.
+• Facilitates human clinician override and annotation loop; stores decisions for
+retraining & audit.
+3. Data Availability
+required)
+4. Agent Specification
+(Indicate what kind o f data could be shared, a t what level, and if anonymization is
+Key Output
+Agent Role LEM? Model
+Normalization Map free text t o
+structured clinical form
+Yes Nova Lite symptom_objects|]
+2
+HYSEA Talent Transformation Initiative Capstone Project Use Case Submission
+Triage Risk stratification No
+(primary)
+GBM model risk_level, confidence
+Orchestrator Route t o modalities Yes Nova Lite care_path graph
+Allopathy
+Specialist
+Evidence-based
+guidelines
+Yes Command R+ structured_plan
+segment
+Ayurveda
+Specialist
+Dosha-aligned
+suggestions
+Yes Command R+ dosha_plan segment
+Homeopathy
+Specialist
+Remedy differentials Yes Command R+ remedy_plan segment
+・ Home-Remedial
+Agent
+Validated household
+measures
+Yes Nova Lite home_support segment
+Safety & Conflict Check interactions,
+contradictions
+Optional Nova Lite warnings], resolution
+(explanation)
+Recommendation Synthesizer
+Merge segments, rank by Yes
+evidence
+Nova Lite final_plan JSON
+Translation Agent Multilingual output with
+glossary
+Yes Command R+ localized_text variants
+Feedback Agent Persist clinician edits No - audit_entry
+5. 7. Data & Schema Specification
+6 . 7.1 Core Patient Intake Schema (Prototype)
+/Field Type Example Description
+patient_hash String p_8fa21 Pseudonymized ID
+language_pref String hi Primary language code
+age Int 42 Years
+sex String F Biological sex relevance)
+(for clinical
+3
+HYSEA Talent Transformation Initiative Capstone Project Use Case Submission
+symptom_text String "Bukhad aur sardard" Raw user description
+duration_days Int 3 Primary complaint duration
+comorbidities List[String] ["hypertension"] Known conditions
+medications List[String] ['amlodipine"] Current meds
+modality_preferences List[String] ['allopathy","ayurveda"] Requested systems
+7. 7.2 Recommendation Output Schema
+Field Type Description
+risk_level String emergent|urgent|routine|self- care
+care_path List[Step] Ordered modality consults
+plan_segments Dict Per modality structured
+items
+warnings List[String] Interaction / contraindication
+notes
+provenance List[Source] Citations with reliability tier
+translations Dict[lang, text] Localized patient-facing plan
+explainability Dict Feature / rule triggers
+8. 7.3 Multilingual Glossary Sample
+{
+" h e a d a c h e " : { ' h i " " R r a d " , " t a " : " 5 6 0 6 6 " " b n " " ม า ? 1 จ ร ย T " 7
+}
+9. 8 . Safety Rules & Interaction Checks (examples)
+Rule ID Trigger Condition Action
+4

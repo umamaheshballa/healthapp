@@ -1,0 +1,7 @@
+{
+  "doc_count": 18,
+  "dim": 128,
+  "index_type": "IndexFlatIP",
+  "built_at": "2026-04-18 12:14:03",
+  "mode": "faiss"
+}

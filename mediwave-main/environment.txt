@@ -1,0 +1,178 @@
+================================================================================
+                    MEDIWAVE PROJECT - ENVIRONMENT SPECIFICATION
+================================================================================
+
+Project: MediWave - Multi-System Medical Diagnosis Platform
+Location: c:\Users\Admin\Desktop\mediwave-main\mediwave-main
+
+================================================================================
+                              SYSTEM ENVIRONMENT
+================================================================================
+
+Operating System: Windows
+Node.js Version: 22.14.0
+npm Version: 11.12.1
+Python Version: 3.12+ (in .venv virtual environment)
+
+================================================================================
+                            FRONTEND TECH STACK
+================================================================================
+
+Framework: React 19.2.4
+────────────────────────────────────────────────────────────────────────────────
+WHY: React is the industry-standard library for building user interfaces.
+     Version 19 provides improved performance and concurrent rendering features.
+     It's ideal for the interactive medical diagnosis interface with dynamic
+     form inputs and real-time feedback.
+
+Build Tool: Vite 8.0.1
+────────────────────────────────────────────────────────────────────────────────
+WHY: Vite offers lightning-fast hot module replacement (HMR) and optimized
+     production builds. It uses native ES modules for faster development
+     startup compared to webpack-based tools. Configured to run on port 3000.
+
+HTTP Client: Axios 1.15.0
+────────────────────────────────────────────────────────────────────────────────
+WHY: Axios provides a clean API for making HTTP requests to the backend API.
+     It handles request/response interceptors, automatic JSON transformation,
+     and error handling - essential for communicating with the Python backend.
+
+Internationalization: i18next 26.0.4 + react-i18next 17.0.2
+────────────────────────────────────────────────────────────────────────────────
+WHY: MediWave supports multiple Indian languages (Hindi, Bengali, Tamil, Telugu,
+     Marathi, Gujarati). i18next provides robust translation management with
+     lazy-loading of language files and interpolation support.
+
+================================================================================
+                          FRONTEND DEV DEPENDENCIES
+================================================================================
+
+Linting: ESLint 9.39.4
+────────────────────────────────────────────────────────────────────────────────
+WHY: ESLint enforces code quality and catches common errors before runtime.
+     Configured with React-specific plugins for hooks and freshness checks.
+
+ESLint Plugins:
+  - eslint-plugin-react-hooks 7.0.1: Enforces React hooks rules
+  - eslint-plugin-react-refresh 0.5.2: Validates HMR-compatible code
+  - @eslint/js 9.39.4: ESLint core for ES2024+ syntax
+  - globals 17.4.0: Provides global definitions for linting
+
+Type Checking: @types/react 19.2.14, @types/react-dom 19.2.3
+────────────────────────────────────────────────────────────────────────────────
+WHY: TypeScript type definitions for React and ReactDOM. Even without
+     TypeScript, these provide IDE intellisense and documentation.
+
+Vite Plugin: @vitejs/plugin-react 6.0.1
+────────────────────────────────────────────────────────────────────────────────
+WHY: Enables React Fast Refresh (HMR) and JSX transformation. This is
+     essential for the Vite + React workflow.
+
+================================================================================
+                          FRONTEND BUILD CONFIGURATION
+================================================================================
+
+Vite Configuration (vite.config.js):
+────────────────────────────────────────────────────────────────────────────────
+
+  • Dev Server Port: 3000
+  • Proxy Configuration:
+      /analyze  →  http://localhost:8000  (diagnosis endpoint)
+      /health   →  http://localhost:8000  (health check)
+  • Plugin: @vitejs/plugin-react for React support
+
+Proxy Rationale: The frontend runs on port 3000, backend on port 8000.
+                 The proxy avoids CORS issues during development by forwarding
+                 API requests through the Vite dev server.
+
+================================================================================
+                            BACKEND TECH STACK
+================================================================================
+
+Language: Python 3.12+
+────────────────────────────────────────────────────────────────────────────────
+WHY: Python is the primary language for AI/ML applications. It has rich
+     libraries for NLP, medical text processing, and API development.
+
+Web Framework: Flask (implied by app.py)
+────────────────────────────────────────────────────────────────────────────────
+WHY: Flask is lightweight and flexible - perfect for building REST APIs
+     quickly. It integrates well with Python's ML ecosystem.
+
+Virtual Environment: .venv/
+────────────────────────────────────────────────────────────────────────────────
+WHY: The .venv directory contains an isolated Python environment. This
+     ensures dependencies don't conflict with system Python packages and
+     makes the project portable.
+
+================================================================================
+                           PROJECT STRUCTURE
+================================================================================
+
+Root Directory: mediwave-main/
+
+├── frontend/          →  React frontend (Vite + React 19)
+│   ├── src/          # React components, styles
+│   ├── public/       # Static assets
+│   ├── package.json  # Frontend dependencies
+│   └── vite.config.js    →  Vite configuration
+│
+├── agents/           →  Medical system agents
+│   ├── allopathy_agent.py
+│   ├── ayurveda_agent.py
+│   └── homeopathy_agent.py
+│
+├── rag/              →  Retrieval-Augmented Generation
+│   ├── retriever.py
+│   ├── faiss_index.py
+│   └── build_index.py
+│
+├── locales/          →  Translation files
+│   ├── en.json       # English
+│   ├── hi.json       # Hindi
+│   ├── bn.json       # Bengali
+│   ├── ta.json       # Tamil
+│   ├── te.json       # Telugu
+│   └── mr.json       →  Marathi
+│
+├── app.py            →  Flask backend entry point
+├── pipeline.py       # Diagnosis pipeline
+├── triage.py         # Patient triage logic
+├── safety_firewall.py # Medical safety validation
+└── [40+ other Python modules]
+
+================================================================================
+                         INSTALLATION COMMANDS
+================================================================================
+
+Frontend:
+────────────────────────────────────────────────────────────────────────────────
+cd c:\Users\Admin\Desktop\mediwave-main\mediwave-main\frontend
+npm install          →  Installed 180 packages
+npm run dev          →  Starts dev server on http://localhost:3000
+
+Backend (requires Python):
+────────────────────────────────────────────────────────────────────────────────
+cd c:\Users\Admin\Desktop\mediwave-main\mediwave-main
+pip install -r requirements.txt
+python app.py        →  Starts Flask server on http://localhost:8000
+
+================================================================================
+                            SECURITY NOTES
+================================================================================
+
+  • PowerShell Execution Policy: Restricted (scripts disabled)
+  • npm install worked via cmd.exe workaround
+  • Node.js installed at: C:\Program Files\nodejs\
+
+================================================================================
+                         VULNERABILITIES FOUND
+================================================================================
+
+After npm install:
+  • 2 vulnerabilities (1 moderate, 1 high)
+  • Run 'npm audit fix' to address
+
+================================================================================
+                              END OF SPECIFICATION
+================================================================================

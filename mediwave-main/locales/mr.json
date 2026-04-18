@@ -1,0 +1,8 @@
+{
+  "app.title": "MediWeave",
+  "form.age": "Age *",
+  "form.gender": "Gender *",
+  "form.duration": "Duration (days) *",
+  "btn.analyze": "RUN CLINICAL EVALUATION",
+  "msg.processing": "Processing clinical data…"
+}

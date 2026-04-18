@@ -1,0 +1,16 @@
+{
+  "age": 45,
+  "gender": "male",
+  "symptoms": [
+    "chest pain",
+    "shortness of breath",
+    "fatigue",
+    "sweating"
+  ],
+  "duration_days": 2,
+  "severity": "medium",
+  "existing_conditions": ["hypertension"],
+  "medications": ["aspirin"],
+  "allergies": [],
+  "language": "en"
+}
